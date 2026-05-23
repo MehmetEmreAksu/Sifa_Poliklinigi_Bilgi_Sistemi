@@ -1,0 +1,16 @@
+@model SifaPoliklinigi.Web.Models.Klinik
+@{ ViewData["Title"] = "Yeni Klinik"; }
+
+<h2>Yeni Klinik Ekle</h2>
+
+<form asp-action="Create" method="post" class="mt-3" style="max-width:500px;">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label">Klinik Adı</label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

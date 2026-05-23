@@ -1,0 +1,39 @@
+@model IEnumerable<SifaPoliklinigi.Web.Models.Muayene>
+@{ ViewData["Title"] = "Vezne — Ödeme Bekleyenler"; }
+
+<h2>Vezne — Ödeme Bekleyen Muayeneler</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Ödeme bekleyen muayene yok.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Tarih</th>
+                <th>Hasta</th>
+                <th>TC</th>
+                <th>Doktor / Klinik</th>
+                <th class="text-end">Ücret</th>
+                <th class="text-end">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@m.Hasta?.TamAd</td>
+                <td>@m.Hasta?.TcKimlikNo</td>
+                <td>@m.Randevu?.Doktor?.TamAd / @m.Randevu?.Doktor?.Klinik?.Ad</td>
+                <td class="text-end">@m.Ucret.ToString("N2") ₺</td>
+                <td class="text-end">
+                    <a asp-action="Ode" asp-route-muayeneId="@m.Id" class="btn btn-sm btn-success">Ödeme Al</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

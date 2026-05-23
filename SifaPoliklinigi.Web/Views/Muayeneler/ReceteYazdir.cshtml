@@ -1,0 +1,87 @@
+@model SifaPoliklinigi.Web.Models.Recete
+@{
+    ViewData["Title"] = "Reçete";
+    Layout = null;
+    var hasta = Model.Muayene?.Hasta;
+    var doktor = Model.Muayene?.Randevu?.Doktor;
+    var klinik = doktor?.Klinik;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Reçete #@Model.Id</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 20px; }
+        .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header p { margin: 4px 0; color: #555; }
+        .info { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .info .col { width: 48%; }
+        .info p { margin: 4px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #999; padding: 8px; text-align: left; vertical-align: top; }
+        th { background: #f0f0f0; }
+        .footer { margin-top: 50px; display: flex; justify-content: space-between; }
+        .imza { border-top: 1px solid #000; padding-top: 5px; width: 220px; text-align: center; font-size: 13px; }
+        .btn-print { padding: 8px 20px; font-size: 14px; }
+        @@media print { .btn-print { display: none; } body { margin: 0; } }
+    </style>
+</head>
+<body>
+    <button class="btn-print" onclick="window.print()">🖨️ Yazdır</button>
+    <div class="header">
+        <h1>ŞİFA POLİKLİNİĞİ</h1>
+        <p>REÇETE</p>
+    </div>
+
+    <div class="info">
+        <div class="col">
+            <p><strong>Hasta:</strong> @hasta?.TamAd</p>
+            <p><strong>TC Kimlik No:</strong> @hasta?.TcKimlikNo</p>
+            <p><strong>Doğum Tarihi:</strong> @hasta?.DogumTarihi.ToString("dd.MM.yyyy")</p>
+        </div>
+        <div class="col">
+            <p><strong>Reçete No:</strong> #@Model.Id</p>
+            <p><strong>Tarih:</strong> @Model.DuzenlenmeTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+            <p><strong>Klinik:</strong> @klinik?.Ad</p>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Aciklama))
+    {
+        <p><strong>Açıklama:</strong> @Model.Aciklama</p>
+    }
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:5%">#</th>
+                <th style="width:40%">İlaç Adı</th>
+                <th style="width:15%">Doz</th>
+                <th>Kullanım Talimatı</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ int sira = 1; }
+            @foreach (var i in Model.Ilaclar)
+            {
+                <tr>
+                    <td>@(sira++)</td>
+                    <td><strong>@i.IlacAdi</strong></td>
+                    <td>@i.Doz</td>
+                    <td>@i.KullanimTalimati</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <div></div>
+        <div class="imza">
+            @doktor?.TamAd<br/>
+            @klinik?.Ad Kliniği
+        </div>
+    </div>
+</body>
+</html>

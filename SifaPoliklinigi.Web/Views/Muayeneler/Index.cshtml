@@ -1,0 +1,37 @@
+@model IEnumerable<SifaPoliklinigi.Web.Models.Randevu>
+@{ ViewData["Title"] = "Muayene Bekleyenler"; }
+
+<h2>Muayene Bekleyen Hastalar</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Bekleyen randevu yok.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Saat</th>
+                <th>Hasta</th>
+                <th>Doktor</th>
+                <th>Klinik</th>
+                <th class="text-end">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@r.Hasta?.TamAd</td>
+                <td>@r.Doktor?.TamAd</td>
+                <td>@r.Doktor?.Klinik?.Ad</td>
+                <td class="text-end">
+                    <a asp-action="Baslat" asp-route-randevuId="@r.Id" class="btn btn-sm btn-success">Muayeneye Başla</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

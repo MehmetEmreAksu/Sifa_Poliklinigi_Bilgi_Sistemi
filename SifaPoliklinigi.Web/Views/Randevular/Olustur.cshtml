@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Randevu Oluştur";
+    var doktor = ViewBag.Doktor as SifaPoliklinigi.Web.Models.Doktor;
+    var slot = (DateTime)ViewBag.Slot;
+}
+
+<h2>Randevu Oluştur</h2>
+
+<div class="card mb-3" style="max-width:500px;">
+    <div class="card-body">
+        <p class="mb-1"><strong>Doktor:</strong> @doktor?.TamAd (@doktor?.Klinik?.Ad)</p>
+        <p class="mb-0"><strong>Saat:</strong> @slot.ToString("dd.MM.yyyy HH:mm")</p>
+    </div>
+</div>
+
+<form asp-action="Olustur" method="post" style="max-width:500px;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="doktorId" value="@doktor?.Id" />
+    <input type="hidden" name="slot" value="@slot.ToString("yyyy-MM-ddTHH:mm:ss")" />
+
+    <div class="mb-3">
+        <label class="form-label">Hasta TC Kimlik No</label>
+        <input type="text" name="tcKimlikNo" class="form-control" maxlength="11" required />
+        <div class="form-text">Hasta sistemde kayıtlı değilse kayıt formuna yönlendirilirsiniz.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Randevuyu Kaydet</button>
+    <a asp-action="Ara" class="btn btn-secondary">İptal</a>
+</form>

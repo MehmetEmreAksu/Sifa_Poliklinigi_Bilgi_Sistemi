@@ -1,0 +1,58 @@
+@{ ViewData["Title"] = "Ana Sayfa"; }
+
+<div class="text-center mb-4">
+    <h1 class="display-5">Şifa Polikliniği Bilgi Sistemi</h1>
+    <p class="text-muted">Hoş geldiniz, <strong>@User.FindFirst("AdSoyad")?.Value</strong> (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</p>
+</div>
+
+<div class="row g-3">
+    @if (User.IsInRole("Admin") || User.IsInRole("Sekreter"))
+    {
+        <div class="col-md-4">
+            <div class="card h-100 border-primary">
+                <div class="card-body">
+                    <h5 class="card-title">📋 Sekreter İşlemleri</h5>
+                    <p class="card-text">Hasta kaydı, randevu rezervasyonu ve takip.</p>
+                    <a asp-controller="Randevular" asp-action="Ara" class="btn btn-primary btn-sm">Yeni Randevu</a>
+                    <a asp-controller="Hastalar" asp-action="Index" class="btn btn-outline-primary btn-sm">Hastalar</a>
+                </div>
+            </div>
+        </div>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("Doktor"))
+    {
+        <div class="col-md-4">
+            <div class="card h-100 border-success">
+                <div class="card-body">
+                    <h5 class="card-title">🩺 Doktor İşlemleri</h5>
+                    <p class="card-text">Bekleyen muayeneler, tanı/reçete/rapor.</p>
+                    <a asp-controller="Muayeneler" asp-action="Index" class="btn btn-success btn-sm">Muayene Listesi</a>
+                </div>
+            </div>
+        </div>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("Veznedar"))
+    {
+        <div class="col-md-4">
+            <div class="card h-100 border-warning">
+                <div class="card-body">
+                    <h5 class="card-title">💰 Vezne İşlemleri</h5>
+                    <p class="card-text">Ödeme tahsilat, sigorta sorgu, makbuz.</p>
+                    <a asp-controller="Odemeler" asp-action="Index" class="btn btn-warning btn-sm">Vezne</a>
+                </div>
+            </div>
+        </div>
+    }
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-6">
+            <div class="card border-secondary">
+                <div class="card-body">
+                    <h6 class="card-title">⚙️ Yönetim (sadece Admin)</h6>
+                    <a asp-controller="Klinikler" asp-action="Index" class="btn btn-outline-secondary btn-sm">Klinikler</a>
+                    <a asp-controller="Doktorlar" asp-action="Index" class="btn btn-outline-secondary btn-sm">Doktorlar</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

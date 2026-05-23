@@ -1,0 +1,53 @@
+@model SifaPoliklinigi.Web.Models.Muayene
+@{
+    ViewData["Title"] = "Ödeme Al";
+    var sigorta = ViewBag.SigortaDurumu as SifaPoliklinigi.Web.Services.SigortaDurumu;
+    var indirim = (decimal)ViewBag.HesaplananIndirim;
+    var net = (decimal)ViewBag.NetTutar;
+}
+
+<h2>Ödeme — @Model.Hasta?.TamAd</h2>
+
+<div class="card mb-3" style="max-width:600px;">
+    <div class="card-body">
+        <p><strong>TC:</strong> @Model.Hasta?.TcKimlikNo</p>
+        <p><strong>Muayene:</strong> @Model.Randevu?.Doktor?.TamAd (@Model.Randevu?.Doktor?.Klinik?.Ad) — @Model.Tarih.ToString("dd.MM.yyyy HH:mm")</p>
+        <hr/>
+        <p>
+            <strong>Sigorta Durumu:</strong>
+            @if (sigorta!.Sigortali)
+            {
+                <span class="badge bg-success">Sigortalı (%@((int)(sigorta.IndirimYuzdesi * 100)) indirim uygulanacak)</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">Sigortasız</span>
+            }
+        </p>
+        <table class="table table-sm mb-0">
+            <tr><td>Brüt Tutar</td><td class="text-end">@Model.Ucret.ToString("N2") ₺</td></tr>
+            <tr><td>İndirim</td><td class="text-end">-@indirim.ToString("N2") ₺</td></tr>
+            <tr class="table-success"><th>Ödenecek Tutar</th><th class="text-end">@net.ToString("N2") ₺</th></tr>
+        </table>
+    </div>
+</div>
+
+<form asp-action="Ode" method="post" style="max-width:600px;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="muayeneId" value="@Model.Id" />
+    <div class="mb-3">
+        <label class="form-label">Ödeme Türü</label>
+        <div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="odemeTuru" id="nakit" value="Nakit" checked />
+                <label class="form-check-label" for="nakit">Nakit</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="odemeTuru" id="kart" value="KrediKarti" />
+                <label class="form-check-label" for="kart">Kredi Kartı</label>
+            </div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Ödemeyi Tahsil Et</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

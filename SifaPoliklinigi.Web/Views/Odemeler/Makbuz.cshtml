@@ -1,0 +1,24 @@
+@model SifaPoliklinigi.Web.Models.Odeme
+@{ ViewData["Title"] = "Makbuz"; }
+
+<h2>Ödeme Makbuzu</h2>
+
+<div class="card" style="max-width:600px;">
+    <div class="card-header"><strong>Şifa Polikliniği</strong></div>
+    <div class="card-body">
+        <p><strong>Hasta:</strong> @Model.Muayene?.Hasta?.TamAd</p>
+        <p><strong>TC:</strong> @Model.Muayene?.Hasta?.TcKimlikNo</p>
+        <p><strong>Doktor / Klinik:</strong> @Model.Muayene?.Randevu?.Doktor?.TamAd / @Model.Muayene?.Randevu?.Doktor?.Klinik?.Ad</p>
+        <p><strong>Muayene Tarihi:</strong> @Model.Muayene?.Tarih.ToString("dd.MM.yyyy HH:mm")</p>
+        <hr/>
+        <table class="table table-sm">
+            <tr><td>Brüt</td><td class="text-end">@Model.BrutTutar.ToString("N2") ₺</td></tr>
+            <tr><td>İndirim @(Model.SigortaUygulandi ? "(sigorta)" : "")</td><td class="text-end">-@Model.IndirimTutari.ToString("N2") ₺</td></tr>
+            <tr class="table-success"><th>Ödenen</th><th class="text-end">@Model.OdenenTutar.ToString("N2") ₺</th></tr>
+        </table>
+        <p><strong>Ödeme Türü:</strong> @Model.OdemeTuru</p>
+        <p class="text-muted small mb-0">@Model.OdemeTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Vezne Listesine Dön</a>

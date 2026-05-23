@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Randevu Ara";
+    var slotlar = ViewBag.Slotlar as IReadOnlyList<(int DoktorId, DateTime Slot)>;
+    var doktorAdlari = ViewBag.DoktorAdlari as Dictionary<int, string>;
+    var alternatif = ViewBag.AlternatifTarih as DateTime?;
+}
+
+<h2>Randevu için Uygun Slot Ara</h2>
+
+<form asp-action="Ara" method="get" class="row g-3 mb-4" style="max-width:600px;">
+    <div class="col-md-6">
+        <label class="form-label">Klinik</label>
+        <select name="klinikId" asp-items="ViewBag.Klinikler" class="form-select" required>
+            <option value="">-- seçiniz --</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Tarih</label>
+        <input type="date" name="tarih" value="@ViewBag.SeciliTarih" class="form-control" required />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Ara</button>
+    </div>
+</form>
+
+@if (slotlar is not null)
+{
+    if (slotlar.Count == 0)
+    {
+        <div class="alert alert-warning">
+            <strong>Bu tarihte uygun slot bulunamadı.</strong>
+            @if (alternatif is not null)
+            {
+                <div class="mt-2">
+                    Önerilen alternatif: <strong>@alternatif.Value.ToString("dd.MM.yyyy HH:mm")</strong>
+                </div>
+            }
+            else
+            {
+                <div class="mt-2">Önümüzdeki 7 gün için de uygun slot yok.</div>
+            }
+        </div>
+    }
+    else
+    {
+        <h5>Uygun slotlar (@slotlar.Count)</h5>
+        <div class="row">
+        @foreach (var grup in slotlar.GroupBy(s => s.DoktorId))
+        {
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header"><strong>@doktorAdlari[grup.Key]</strong></div>
+                    <div class="card-body">
+                        @foreach (var s in grup.OrderBy(x => x.Slot))
+                        {
+                            <a asp-action="Olustur" asp-route-doktorId="@grup.Key" asp-route-slot="@s.Slot.ToString("yyyy-MM-ddTHH:mm:ss")"
+                               class="btn btn-sm btn-outline-success m-1">@s.Slot.ToString("HH:mm")</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        </div>
+    }
+}

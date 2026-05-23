@@ -1,0 +1,32 @@
+@model SifaPoliklinigi.Web.Models.Hasta
+@{ ViewData["Title"] = "Yeni Hasta"; }
+
+<h2>Yeni Hasta Kaydı</h2>
+
+<form asp-action="Create" method="post" class="mt-3" style="max-width:500px;">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="TcKimlikNo" class="form-label">TC Kimlik No</label>
+        <input asp-for="TcKimlikNo" class="form-control" maxlength="11" />
+        <span asp-validation-for="TcKimlikNo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label">Ad</label>
+        <input asp-for="Ad" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Soyad" class="form-label">Soyad</label>
+        <input asp-for="Soyad" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="DogumTarihi" class="form-label">Doğum Tarihi</label>
+        <input asp-for="DogumTarihi" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Telefon" class="form-label">Telefon</label>
+        <input asp-for="Telefon" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

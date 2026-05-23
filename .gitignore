@@ -1,0 +1,36 @@
+# Build artifacts
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.cache
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Logs / temp
+*.log
+logs/
+*.tmp
+
+# .NET
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test results
+TestResults/
+coverage.*
+
+# NuGet
+*.nupkg
+packages/

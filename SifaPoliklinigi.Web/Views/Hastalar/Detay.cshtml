@@ -1,0 +1,83 @@
+@model SifaPoliklinigi.Web.Models.Hasta
+@{ ViewData["Title"] = "Hasta Detay"; }
+
+<h2>@Model.TamAd</h2>
+<p class="text-muted">TC: @Model.TcKimlikNo | Doğum: @Model.DogumTarihi.ToString("dd.MM.yyyy") | Tel: @Model.Telefon</p>
+
+<h4 class="mt-4">Randevu Geçmişi</h4>
+<table class="table table-sm">
+    <thead><tr><th>Tarih</th><th>Doktor</th><th>Klinik</th><th>Durum</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.Randevular.OrderByDescending(x => x.BaslangicZamani))
+    {
+        <tr>
+            <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@r.Doktor?.TamAd</td>
+            <td>@r.Doktor?.Klinik?.Ad</td>
+            <td>@r.Durum</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h4 class="mt-4">Muayene Geçmişi</h4>
+@if (!Model.Muayeneler.Any())
+{
+    <p class="text-muted">Henüz muayene kaydı yok.</p>
+}
+else
+{
+    <div class="accordion" id="muayeneAcc">
+    @foreach (var m in Model.Muayeneler.OrderByDescending(x => x.Tarih))
+    {
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m@(m.Id)">
+                    @m.Tarih.ToString("dd.MM.yyyy HH:mm") —
+                    <span class="ms-2"><strong>Tanı:</strong> @(string.IsNullOrEmpty(m.Tani) ? "—" : m.Tani)</span>
+                </button>
+            </h2>
+            <div id="m@(m.Id)" class="accordion-collapse collapse" data-bs-parent="#muayeneAcc">
+                <div class="accordion-body">
+                    @if (!string.IsNullOrEmpty(m.Tedavi))
+                    {
+                        <p><strong>Tedavi:</strong> @m.Tedavi</p>
+                    }
+                    @if (m.Receteler.Any())
+                    {
+                        <h6 class="mt-3">Reçeteler</h6>
+                        @foreach (var r in m.Receteler)
+                        {
+                            <div class="border rounded p-2 mb-2">
+                                <small class="text-muted">@r.DuzenlenmeTarihi.ToString("dd.MM.yyyy")</small>
+                                <ul class="mb-0">
+                                @foreach (var i in r.Ilaclar)
+                                {
+                                    <li><strong>@i.IlacAdi</strong> @i.Doz — @i.KullanimTalimati</li>
+                                }
+                                </ul>
+                            </div>
+                        }
+                    }
+                    @if (m.Raporlar.Any())
+                    {
+                        <h6 class="mt-3">Raporlar</h6>
+                        @foreach (var rap in m.Raporlar)
+                        {
+                            <div class="border rounded p-2 mb-2">
+                                <small class="text-muted">@rap.DuzenlenmeTarihi.ToString("dd.MM.yyyy")</small>
+                                <p class="mb-1"><strong>@rap.Baslik</strong>
+                                    @if (rap.IstirahatGunSayisi > 0) { <span>(@rap.IstirahatGunSayisi gün istirahat)</span> }
+                                </p>
+                                <p class="mb-0" style="white-space:pre-wrap;">@rap.Icerik</p>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Geri</a>

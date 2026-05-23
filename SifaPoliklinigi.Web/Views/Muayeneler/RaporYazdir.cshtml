@@ -1,0 +1,68 @@
+@model SifaPoliklinigi.Web.Models.Rapor
+@{
+    ViewData["Title"] = "Rapor";
+    Layout = null;
+    var hasta = Model.Muayene?.Hasta;
+    var doktor = Model.Muayene?.Randevu?.Doktor;
+    var klinik = doktor?.Klinik;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Rapor — @Model.Baslik</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 20px; line-height: 1.6; }
+        .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header p { margin: 4px 0; color: #555; }
+        .info { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .info .col { width: 48%; }
+        .info p { margin: 4px 0; }
+        .icerik { border: 1px solid #999; padding: 15px; margin: 15px 0; white-space: pre-wrap; min-height: 200px; }
+        .istirahat { background: #f8f4d4; padding: 10px; border-left: 4px solid #d4a017; margin: 15px 0; }
+        .footer { margin-top: 50px; display: flex; justify-content: flex-end; }
+        .imza { border-top: 1px solid #000; padding-top: 5px; width: 220px; text-align: center; font-size: 13px; }
+        .btn-print { padding: 8px 20px; font-size: 14px; }
+        @@media print { .btn-print { display: none; } body { margin: 0; } }
+    </style>
+</head>
+<body>
+    <button class="btn-print" onclick="window.print()">🖨️ Yazdır</button>
+    <div class="header">
+        <h1>ŞİFA POLİKLİNİĞİ</h1>
+        <p>@Model.Baslik.ToUpper()</p>
+    </div>
+
+    <div class="info">
+        <div class="col">
+            <p><strong>Hasta:</strong> @hasta?.TamAd</p>
+            <p><strong>TC Kimlik No:</strong> @hasta?.TcKimlikNo</p>
+            <p><strong>Doğum Tarihi:</strong> @hasta?.DogumTarihi.ToString("dd.MM.yyyy")</p>
+        </div>
+        <div class="col">
+            <p><strong>Rapor No:</strong> #@Model.Id</p>
+            <p><strong>Tarih:</strong> @Model.DuzenlenmeTarihi.ToString("dd.MM.yyyy")</p>
+            <p><strong>Klinik:</strong> @klinik?.Ad</p>
+        </div>
+    </div>
+
+    @if (Model.IstirahatGunSayisi > 0)
+    {
+        <div class="istirahat">
+            <strong>İstirahat Süresi:</strong> @Model.IstirahatGunSayisi gün
+            (@Model.DuzenlenmeTarihi.ToString("dd.MM.yyyy") -
+             @Model.DuzenlenmeTarihi.AddDays(Model.IstirahatGunSayisi).ToString("dd.MM.yyyy"))
+        </div>
+    }
+
+    <div class="icerik">@Model.Icerik</div>
+
+    <div class="footer">
+        <div class="imza">
+            @doktor?.TamAd<br/>
+            @klinik?.Ad Kliniği
+        </div>
+    </div>
+</body>
+</html>
