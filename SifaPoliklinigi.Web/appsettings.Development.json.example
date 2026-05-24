@@ -1,5 +1,0 @@
-{
-  "ConnectionStrings": {
-    "PoliklinikDb": "Host=localhost;Port=5432;Database=sifa_poliklinigi;Username=postgres;Password=DEGISTIR_BURAYA"
-  }
-}
